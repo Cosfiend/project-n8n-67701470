@@ -3,7 +3,7 @@
 
     <!-- Header -->
     <div class="text-center mb-4">
-      <h2 class="fw-bold text-primary">📋 ระบบแสดงรายชื่อผู้ลงทะเบียน</h2>
+      <h2 class="fw-bold text-primary">📋 ระบบแสดงรายการสินค้า</h2>
       <p class="text-muted">ข้อมูลจาก n8n Webhook API</p>
     </div>
 
@@ -26,24 +26,24 @@
         </div>
 
         <!-- Table -->
-        <div class="table-responsive" v-if="users.length">
+        <div class="table-responsive" v-if="items.length">
           <table class="table table-hover align-middle text-center">
             <thead class="table-primary">
               <tr>
                 <th>#</th>
-                <th>รหัสนักศึกษา</th>
-                <th>ชื่อ-นามสกุล</th>
-                <th>แผนก</th>
-                <th>เวลา</th>
+                <th>รหัสสินค้า</th>
+                <th>ชื่อสินค้า</th>
+                <th>จำนวน</th>
+                <th>ราคา</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="(item, index) in users" :key="index">
+              <tr v-for="(item, index) in items" :key="index">
                 <td>{{ index + 1 }}</td>
                 <td>{{ item.id }}</td>
-                <td>{{ item.fullname }}</td>
-                <td>{{ item.department }}</td>
-                <td>{{ item.tdate }}</td>
+                <td>{{ item.pname }}</td>
+                <td>{{ item.qty }}</td>
+                <td>{{ item.price }}</td>
               </tr>
             </tbody>
           </table>
@@ -63,7 +63,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 
-const users = ref([])
+const items = ref([])
 const loading = ref(false)
 
 const fetchData = async () => {
@@ -71,7 +71,7 @@ const fetchData = async () => {
   try {
     const response = await fetch('http://localhost:5678/webhook/data')
     const data = await response.json()
-    users.value = data
+    items.value = data
   } catch (error) {
     console.error('Error:', error)
   }
